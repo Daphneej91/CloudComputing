@@ -82,6 +82,8 @@
         admin_password: "{{ admin_password }}"
         ssh_password_enabled: true
         network_interfaces: "{{ nic_name }}"
+        boot_diagnostics:
+          enabled: false
         image:
           offer: 0001-com-ubuntu-server-jammy
           publisher: Canonical
