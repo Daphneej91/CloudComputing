@@ -14,7 +14,7 @@
     vm_name: vm
     vm_size: Standard_B2ats_v2
     admin_user: azureadmin
-    admin_password: "{{ vault_admin_password }}"
+    admin_password: dev
 
   tasks:
     - name: Créer le groupe de ressources
