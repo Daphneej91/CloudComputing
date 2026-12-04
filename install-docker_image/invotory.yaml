@@ -1,0 +1,7 @@
+all:
+  hosts:
+    vm2048:
+      ansible_host: "X.X.X.X"          # IP publique de ta VM
+      ansible_user: azureadmin         # = admin_user de vars.yml
+      ansible_password: "{{ vault_admin_password }}"
+      ansible_ssh_common_args: "-o StrictHostKeyChecking=accept-new"
