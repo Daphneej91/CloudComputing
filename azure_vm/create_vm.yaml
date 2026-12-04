@@ -13,8 +13,8 @@
     nic_name: nic-demo
     vm_name: vm
     vm_size: Standard_B2ats_v2
-    admin_user: azureadmin
-    admin_password: devdevdev
+    admin_user: azuruser
+    admin_password: DevDevDev404##
 
   tasks:
     - name: Créer le groupe de ressources
