@@ -3,8 +3,18 @@
   hosts: localhost
   connection: local
   gather_facts: false
-  vars_files:
-    - vars.yml
+  vars:
+    resource_group: VM_group
+    location: austriaeast       # ou francecentral
+    vnet_name: vnet-demo
+    subnet_name: subnet-demo
+    public_ip_name: pip-demo
+    nsg_name: nsg-demo
+    nic_name: nic-demo
+    vm_name: vm
+    vm_size: Standard_B2ats_v2
+    admin_user: azureadmin
+    admin_password: "{{ vault_admin_password }}"
 
   tasks:
     - name: Créer le groupe de ressources
@@ -46,7 +56,7 @@
           - name: Allow-8080
             protocol: Tcp
             destination_port_range: 8080
-            source_address_prefix: "{{ allowed_source }}"
+            source_address_prefix: "*"
             access: Allow
             priority: 1002
             direction: Inbound
