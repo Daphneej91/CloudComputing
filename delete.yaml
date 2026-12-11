@@ -1,0 +1,14 @@
+---
+- name: Suppression de l'environnement Azure
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars:
+    resource_group: VM_group
+
+  tasks:
+    - name: Supprimer le groupe de ressources et tout son contenu
+      azure.azcollection.azure_rm_resourcegroup:
+        name: "{{ resource_group }}"
+        state: absent
+        force_delete_nonempty: true
