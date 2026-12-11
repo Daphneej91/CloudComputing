@@ -59,18 +59,16 @@
         enabled: true
 
     - name: Télécharger l'image du jeu
-      community.docker.docker_image:
-        name: "{{ docker_image }}"
-        source: pull
+      ansible.builtin.command: "docker pull {{ docker_image }}"
+      changed_when: true
 
     - name: Lancer le conteneur 2048
-      community.docker.docker_container:
-        name: "{{ container_name }}"
-        image: "{{ docker_image }}"
-        state: started
-        restart_policy: unless-stopped
-        published_ports:
-          - "{{ host_port }}:{{ container_port }}"
+      ansible.builtin.command: >-
+        docker run -d --name {{ container_name }}
+        --restart unless-stopped
+        -p {{ host_port }}:{{ container_port }}
+        {{ docker_image }}
+      changed_when: true
 
     - name: Vérifier que le jeu répond
       ansible.builtin.uri:
