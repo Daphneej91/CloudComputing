@@ -1,10 +1,10 @@
 ---
 - name: Installer Docker et déployer le jeu 2048
-  hosts: vm2048
+  hosts: localhost
+  connection: local
   become: true
   gather_facts: true
-  vars_files:
-    - secrets.yml
+
   vars:
     docker_image: "aashiqq/2048-game:latest"
     container_name: "game2048"
@@ -58,12 +58,6 @@
         state: started
         enabled: true
 
-    - name: Autoriser l'utilisateur admin à utiliser docker
-      ansible.builtin.user:
-        name: "{{ ansible_user }}"
-        groups: docker
-        append: true
-
     - name: Télécharger l'image du jeu
       community.docker.docker_image:
         name: "{{ docker_image }}"
@@ -89,4 +83,4 @@
 
     - name: Afficher l'URL du jeu
       ansible.builtin.debug:
-        msg: "Jeu accessible sur http://{{ ansible_host }}:{{ host_port }}"
+        msg: "Jeu lancé. Accessible sur le port {{ host_port }} de la VM."
